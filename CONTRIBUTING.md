@@ -1,6 +1,6 @@
-# Contributing to Relay
+# Contributing to Orbit
 
-Thanks for taking a look! Relay is a small, dependency-light React project, so
+Thanks for taking a look! Orbit is a small, dependency-light React project, so
 contributions stay easy to review.
 
 ## Setup

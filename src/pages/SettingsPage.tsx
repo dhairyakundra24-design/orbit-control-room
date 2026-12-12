@@ -94,7 +94,7 @@ export function SettingsPage({
           <div className="panel-head">
             <div className="panel-title-group">
               <h2 id="appearance-title">Appearance</h2>
-              <p>Relay follows your system theme by default.</p>
+              <p>Orbit follows your system theme by default.</p>
             </div>
           </div>
           <div className="settings-body">

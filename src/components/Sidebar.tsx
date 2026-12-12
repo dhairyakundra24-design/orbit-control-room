@@ -32,20 +32,22 @@ export function Sidebar({
         <span className="brand-mark" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="26" height="26">
             <rect width="64" height="64" rx="14" fill="var(--accent-weak)" />
-            <path
-              d="M20 42V22l12 20 12-20v20"
+            <ellipse
+              cx="32"
+              cy="32"
+              rx="18"
+              ry="8.5"
+              transform="rotate(-30 32 32)"
               fill="none"
               stroke="var(--accent)"
-              strokeWidth="4.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
+              strokeWidth="3.6"
             />
-            <circle cx="20" cy="22" r="3.2" fill="var(--accent)" />
-            <circle cx="44" cy="42" r="3.2" fill="var(--accent)" />
+            <circle cx="32" cy="32" r="5" fill="var(--accent)" />
+            <circle cx="47.6" cy="23" r="3.4" fill="var(--accent)" />
           </svg>
         </span>
         <span className="brand-text">
-          <span className="brand-name">Relay</span>
+          <span className="brand-name">Orbit</span>
           <span className="brand-version">v0.1</span>
         </span>
       </div>
@@ -141,7 +143,7 @@ export function Sidebar({
             ? `${attentionCount} service${attentionCount > 1 ? 's' : ''} need attention`
             : 'All systems operational'}
         </span>
-        <span className="version-line">Relay v0.1.0 · MIT licensed</span>
+        <span className="version-line">Orbit v0.1.0 · MIT licensed</span>
       </div>
     </aside>
   )

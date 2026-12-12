@@ -86,12 +86,12 @@ function PaletteDialog({
       },
       {
         id: 'copy-command',
-        label: 'Copy install command',
-        hint: 'npm create relay-app',
+        label: 'Copy clone command',
+        hint: 'git clone orbit-control-room',
         group: 'Actions',
         icon: 'terminal',
-        keywords: 'cli scaffold setup',
-        run: () => onCopy('Install command', 'npm create relay-app@latest'),
+        keywords: 'git clone repository download',
+        run: () => onCopy('Clone command', 'git clone https://github.com/dhairyakundra24-design/orbit-control-room.git'),
       },
     ]
 
@@ -266,7 +266,7 @@ function PaletteDialog({
             <kbd>esc</kbd> close
           </span>
           <span className="palette-brand">
-            <Icon name="command" size={12} /> Relay
+            <Icon name="command" size={12} /> Orbit
           </span>
         </div>
       </div>

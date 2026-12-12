@@ -1,8 +1,8 @@
 {
-  "name": "relay-control-room",
+  "name": "orbit-control-room",
   "private": false,
   "version": "0.1.0",
-  "description": "Relay is an open-source developer control room for services, deployments, and live logs.",
+  "description": "Orbit is an open-source developer control room for services, deployments, and live logs.",
   "license": "MIT",
   "type": "module",
   "keywords": [
@@ -34,10 +34,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/dhairyakundra24-design/relay-control-room.git"
+    "url": "git+https://github.com/dhairyakundra24-design/orbit-control-room.git"
   },
-  "homepage": "https://dhairyakundra24-design.github.io/relay-control-room/",
+  "homepage": "https://dhairyakundra24-design.github.io/orbit-control-room/",
   "bugs": {
-    "url": "https://github.com/dhairyakundra24-design/relay-control-room/issues"
+    "url": "https://github.com/dhairyakundra24-design/orbit-control-room/issues"
   }
 }

@@ -65,7 +65,7 @@ export function DeploymentsPage() {
       env: 'production',
       status: 'building',
       commit: randomCommit(),
-      message: 'chore: trigger deployment from Relay dashboard',
+      message: 'chore: trigger deployment from Orbit dashboard',
       author: 'AK',
       duration: '—',
       time: 'just now',

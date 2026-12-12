@@ -1,6 +1,6 @@
 export type Theme = 'dark' | 'light'
 
-const STORAGE_KEY = 'relay-theme'
+const STORAGE_KEY = 'orbit-theme'
 
 export function getInitialTheme(): Theme {
   try {

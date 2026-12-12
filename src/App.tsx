@@ -42,7 +42,7 @@ export default function App() {
   }, [theme])
 
   useEffect(() => {
-    document.title = `Relay · ${VIEW_TITLES[view]}`
+    document.title = `Orbit · ${VIEW_TITLES[view]}`
   }, [view])
 
   useEffect(() => {

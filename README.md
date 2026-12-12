@@ -1,4 +1,4 @@
-# Relay
+# Orbit
 
 **An open-source developer control room for your services** — health, deploys, and live logs in one dense, keyboard-first interface.
 
@@ -7,9 +7,9 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178c6.svg)](https://www.typescriptlang.org)
 [![Vite](https://img.shields.io/badge/Vite-8-646cff.svg)](https://vite.dev)
 
-![Relay overview](docs/screenshot.png)
+![Orbit overview](docs/screenshot.png)
 
-Relay is a complete, working front-end with a realistic mock backend, so you can
+Orbit is a complete, working front-end with a realistic mock backend, so you can
 clone it, run it, and click through every interaction immediately. No API keys,
 no database, no sign-up. When you're ready, swap the data layer in `src/lib/`
 for your own service catalog and log stream.
@@ -38,7 +38,7 @@ for your own service catalog and log stream.
 
 ## What it is
 
-Relay is an open-source **developer dashboard / control room** built with React,
+Orbit is an open-source **developer dashboard / control room** built with React,
 TypeScript, and Vite. It gives you the screens a small platform team checks every
 day:
 
@@ -89,11 +89,11 @@ compiled from a private source or omitted.
 
 | Dark theme | Light theme |
 | --- | --- |
-| ![Relay in dark mode](docs/screenshot.png) | ![Relay in light mode](docs/screenshot-light.png) |
+| ![Orbit in dark mode](docs/screenshot.png) | ![Orbit in light mode](docs/screenshot-light.png) |
 
 | Command palette (`⌘K`) | Phone layout |
 | --- | --- |
-| ![Command palette](docs/screenshot-palette.png) | ![Relay on mobile](docs/screenshot-mobile.png) |
+| ![Command palette](docs/screenshot-palette.png) | ![Orbit on mobile](docs/screenshot-mobile.png) |
 
 ---
 
@@ -115,8 +115,8 @@ compiled from a private source or omitted.
 ### Option B — Clone with Git
 
 ```bash
-git clone https://github.com/dhairyakundra24-design/relay-control-room.git
-cd relay-control-room
+git clone https://github.com/dhairyakundra24-design/orbit-control-room.git
+cd orbit-control-room
 ```
 
 The URL above is also available from the green **Code** button on GitHub.
@@ -165,7 +165,7 @@ Open `http://<LAN-IP>:5173` on your phone, for example
 `http://192.168.1.42:5173`. Both devices must be on the same Wi-Fi and your
 firewall must allow port 5173.
 
-> **Note:** If Relay is running inside a container, VM, or remote sandbox, the
+> **Note:** If Orbit is running inside a container, VM, or remote sandbox, the
 > "LAN IP" above is internal and your phone cannot reach it. Use a tunnel or the
 > deployed URL instead (next section).
 
@@ -193,7 +193,7 @@ firewall must allow port 5173.
 
 ## How to use it
 
-Relay opens on the **Overview**. Use the sidebar to move between sections.
+Orbit opens on the **Overview**. Use the sidebar to move between sections.
 
 ### Overview
 
@@ -225,7 +225,7 @@ Relay opens on the **Overview**. Use the sidebar to move between sections.
 - Pause/resume the stream; resume continues from the current buffer.
 - Toggle level chips to include or hide info, warn, error, and debug lines.
 - Pick a service from the dropdown, or type in the search box.
-- Scroll up and Relay stops auto-following; click **Jump to latest** to resume.
+- Scroll up and Orbit stops auto-following; click **Jump to latest** to resume.
 - The right rail summarizes level counts and the busiest services.
 
 ### Settings
@@ -252,7 +252,7 @@ In the palette, type a page name, a service name, or actions such as `theme`,
 
 ## How it works
 
-Relay is a single-page React application with **no backend**. It uses in-memory
+Orbit is a single-page React application with **no backend**. It uses in-memory
 mock data and a small timer to imitate a live log stream.
 
 ```text
@@ -415,7 +415,7 @@ No environment variables are required.
 
 ### Any static host
 
-Run `npm run build` and upload the contents of `dist/`. Relay has no server-side
+Run `npm run build` and upload the contents of `dist/`. Orbit has no server-side
 requirements. Because it doesn't use a URL router, it also works when hosted in a
 subdirectory (adjust `base` in `vite.config.ts` if your host needs it).
 
@@ -457,7 +457,7 @@ subdirectory (adjust `base` in `vite.config.ts` if your host needs it).
   Use a tunnel or the deployed site.
 - **Theme resets** — the theme is stored in `localStorage` per browser. Clearing
   site data resets it to your system preference.
-- **No data changes** — Relay is a demo with in-memory data; edits reset on
+- **No data changes** — Orbit is a demo with in-memory data; edits reset on
   refresh. Connect a real API (see above) for persistence.
 
 ---
