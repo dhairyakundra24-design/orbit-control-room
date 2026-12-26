@@ -7,6 +7,7 @@ import { VIEW_TITLES } from './lib/navigation'
 import type { Theme } from './lib/theme'
 import { applyTheme, getInitialTheme } from './lib/theme'
 import { useLiveLogs } from './lib/useLiveLogs'
+import { useInstallPrompt } from './lib/useInstallPrompt'
 import { copyText } from './lib/format'
 import { Sidebar } from './components/Sidebar'
 import { Topbar } from './components/Topbar'
@@ -32,6 +33,7 @@ export default function App() {
     /Mac|iPhone|iPad/.test(navigator.userAgent) ? '⌘' : 'Ctrl',
   )
   const { logs, live, toggleLive, clear } = useLiveLogs()
+  const { installed, install } = useInstallPrompt()
   const errorCount = logs.filter((line) => line.level === 'error').length
   const attentionCount = SERVICES.filter(
     (service) => service.status !== 'healthy',
@@ -123,6 +125,26 @@ export default function App() {
     })
   }, [toast])
 
+  const handleInstall = useCallback(async () => {
+    const result = await install()
+    if (result === 'accepted') {
+      toast({
+        title: 'Orbit installed',
+        description: 'Launch it from your home screen.',
+        tone: 'success',
+      })
+    } else if (result === 'manual') {
+      const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent)
+      toast({
+        title: 'Install Orbit on your phone',
+        description: ios
+          ? 'In Safari: tap Share, then Add to Home Screen.'
+          : 'In Chrome: tap the menu, then Install app or Add to Home Screen.',
+        tone: 'info',
+      })
+    }
+  }, [install, toast])
+
   let content: ReactNode
   switch (view) {
     case 'services':
@@ -205,9 +227,11 @@ export default function App() {
           modKey={modKey}
           theme={theme}
           attentionCount={attentionCount}
+          installed={installed}
           onToggleSidebar={toggleSidebar}
           onOpenPalette={() => setPaletteOpen(true)}
           onToggleTheme={toggleTheme}
+          onInstall={handleInstall}
           onNotify={notify}
           onProfile={showProfile}
         />

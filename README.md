@@ -78,6 +78,9 @@ compiled from a private source or omitted.
   applied before first paint so there is no flash.
 - **Responsive** — desktop sidebar collapses to an icon rail; on phones the nav
   becomes an off-canvas drawer.
+- **Installable on your phone (PWA)** — add Orbit to your home screen on Android
+  or iPhone, with its own icon, standalone full-screen mode, and an offline app
+  shell.
 - **Accessible** — focus-visible rings, skip link, dialog/combobox semantics,
   `aria-sort` on sortable columns, status messages, reduced-motion support.
 - **Open-source ready** — MIT license, contributing guide, CI, and a GitHub
@@ -143,6 +146,25 @@ The generated `dist/` folder is a fully static site that can be hosted anywhere.
 ---
 
 ## Run it on your phone
+
+### Download / install Orbit on your phone
+
+**Live app link:** https://dhairyakundra24-design.github.io/orbit-control-room/
+
+Orbit is a **PWA** (installable web app), so you can put it on your home screen
+like a native app — no app store needed:
+
+- **Android (Chrome):** open the link above → tap the **⋮** menu → **Install app**
+  (or tap the download icon in Orbit's top bar → **Install app**).
+- **iPhone / iPad (Safari):** open the link above → tap **Share** → **Add to Home Screen**.
+  The download icon in Orbit's top bar shows these steps on iOS.
+
+Once installed it opens full-screen with the Orbit icon and works offline for
+revisits (the app shell is cached by `public/sw.js`).
+
+**Download the source code as a ZIP:**
+https://github.com/dhairyakundra24-design/orbit-control-room/archive/refs/heads/main.zip
+(or on GitHub: **Code → Download ZIP**).
 
 ### Same Wi-Fi network (local network)
 
@@ -280,6 +302,10 @@ src/lib/data.ts ──► App.tsx (state) ──► pages/* ──► components
 - **Command palette** builds a flat command list, filters it by a query across
   labels/keywords, groups results, and supports arrow/enter/escape keys with
   `role="listbox"` semantics.
+- **Phone installation** uses `public/manifest.webmanifest`, PNG app icons, and
+  `public/sw.js`. The service worker caches the app shell for offline revisits,
+  and `useInstallPrompt.ts` handles both Chrome's `beforeinstallprompt` and
+  Safari's manual "Add to Home Screen" flow.
 - **Accessibility** details are intentional: the skip link, focus-visible ring,
   `aria-sort` on tables, `aria-pressed` on filters, `role="switch"` toggles,
   dialog focus handling in the drawer, and a `prefers-reduced-motion` block.
@@ -305,7 +331,10 @@ Every file that makes up the app is listed here. Generated folders
 | `README.md` | This document |
 | `CONTRIBUTING.md` | Contribution workflow and guidelines |
 | `LICENSE` | MIT license |
-| `public/favicon.svg` | App icon / favicon |
+| `public/favicon.svg` | Vector favicon / Orbit mark |
+| `public/manifest.webmanifest` | PWA app metadata (name, icons, standalone display) |
+| `public/sw.js` | Service worker that caches the app shell for offline use |
+| `public/icons/*.png` | Home-screen app icons (192, 512, maskable, Apple touch) |
 | `docs/screenshot*.png` | Screenshots used in this README |
 
 ### GitHub automation
@@ -358,6 +387,7 @@ Every file that makes up the app is listed here. Generated folders
 | `src/lib/navigation.ts` | View ids, titles, and sidebar navigation groups |
 | `src/lib/theme.ts` | Read, apply, and persist the dark/light theme |
 | `src/lib/useLiveLogs.ts` | Hook that seeds and streams the live log buffer |
+| `src/lib/useInstallPrompt.ts` | PWA install prompt / iOS install guidance |
 | `src/lib/toast.ts` | Toast context and `useToast` hook |
 | `src/lib/format.ts` | Time, number, clamp, and clipboard helpers |
 

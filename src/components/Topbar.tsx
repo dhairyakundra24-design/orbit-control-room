@@ -8,9 +8,11 @@ interface TopbarProps {
   modKey: string
   theme: Theme
   attentionCount: number
+  installed: boolean
   onToggleSidebar: () => void
   onOpenPalette: () => void
   onToggleTheme: () => void
+  onInstall: () => void
   onNotify: () => void
   onProfile: () => void
 }
@@ -20,9 +22,11 @@ export function Topbar({
   modKey,
   theme,
   attentionCount,
+  installed,
   onToggleSidebar,
   onOpenPalette,
   onToggleTheme,
+  onInstall,
   onNotify,
   onProfile,
 }: TopbarProps) {
@@ -71,6 +75,18 @@ export function Topbar({
           />
           <span>{attentionCount > 0 ? '1 incident' : 'Operational'}</span>
         </button>
+
+        {!installed && (
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={onInstall}
+            aria-label="Install Orbit on your phone"
+            title="Install Orbit on your phone"
+          >
+            <Icon name="download" size={17} />
+          </button>
+        )}
 
         <button
           type="button"

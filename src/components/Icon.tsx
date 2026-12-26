@@ -40,6 +40,7 @@ export type IconName =
   | 'trash'
   | 'zap'
   | 'activity'
+  | 'download'
 
 const paths: Record<IconName, ReactNode> = {
   grid: (
@@ -235,6 +236,13 @@ const paths: Record<IconName, ReactNode> = {
   ),
   zap: <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z" />,
   activity: <path d="M22 12h-4l-3 9L9 3l-3 9H2" />,
+  download: (
+    <>
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+    </>
+  ),
 }
 
 interface IconProps extends SVGProps<SVGSVGElement> {

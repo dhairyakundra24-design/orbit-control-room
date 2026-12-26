@@ -48,7 +48,7 @@ export function Sidebar({
         </span>
         <span className="brand-text">
           <span className="brand-name">Orbit</span>
-          <span className="brand-version">v0.1</span>
+          <span className="brand-version">v0.2</span>
         </span>
       </div>
 
@@ -143,7 +143,7 @@ export function Sidebar({
             ? `${attentionCount} service${attentionCount > 1 ? 's' : ''} need attention`
             : 'All systems operational'}
         </span>
-        <span className="version-line">Orbit v0.1.0 · MIT licensed</span>
+        <span className="version-line">Orbit v0.2.0 · MIT licensed</span>
       </div>
     </aside>
   )
